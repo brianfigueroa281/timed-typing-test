@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Timed Typing Test App</title>
+
+    <!--
+        CHANGED: "async" -> "defer".
+        With "async", the script can run BEFORE the page's HTML is finished loading,
+        so document.querySelector(...) would return null and the app would crash.
+        "defer" waits until the whole HTML is parsed, then runs script.js.
+    -->
+    <script src="script.js" defer></script>
+
+    <!--
+        CHANGED: "//fonts..." -> "https://fonts...".
+        A link starting with "//" breaks when you open index.html straight from your
+        computer (file://). Using https:// works everywhere, including GitHub Pages.
+    -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,400i,700,700i,900,900i" type="text/css" media="all">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="masthead">
+        <h1>Test Your Typing Speed</h1>
+    </header>
+    <main class="main">
+        <article class="intro">
+            <p>This is a typing test. Your goal is to duplicate the provided text, EXACTLY, in the field below. The timer starts when you start typing, and only stops when you match this text exactly. Good Luck!</p>
+        </article><!-- .intro -->
+        <section class="test-area">
+            <div id="origin-text">
+                <!-- JavaScript replaces this with a random paragraph -->
+                <p>The text to test.</p>
+            </div><!-- #origin-text -->
+
+            <!-- The border of this box changes color: grey / blue / red / green -->
+            <div class="test-wrapper">
+                <!--
+                    ACCESSIBILITY:
+                    - <label> gives the textarea a name screen readers say out loud
+                      (hidden visually with .sr-only, still read by screen readers).
+                    - aria-describedby points to the paragraph, so the screen reader
+                      also reads the text you need to copy when you enter the box.
+                -->
+                <label for="test-area" class="sr-only">Type the paragraph shown above</label>
+                <textarea id="test-area" name="textarea" rows="6" placeholder="The clock starts when you start typing." spellcheck="false" autocomplete="off" aria-describedby="origin-text" aria-invalid="false"></textarea>
+            </div><!-- .test-wrapper -->
+
+            <!--
+                ARIA LIVE REGION #1 (visible): screen readers read this out loud
+                whenever its text changes ("Typo!", "Done!"). "polite" = waits for
+                a pause instead of interrupting.
+            -->
+            <p id="status-message" class="status-message" role="status" aria-live="polite">Start typing when you're ready.</p>
+
+            <!--
+                ARIA LIVE REGION #2 (hidden): announces the FINAL time in plain words
+                for visually impaired users. aria-atomic="true" = always read the
+                whole message, not just the part that changed.
+            -->
+            <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+            <div class="meta">
+                <section id="clock" aria-label="Timer">
+                    <!--
+                        role="timer" tells screen readers this is a clock.
+                        aria-live="off" stops it from being read every 10 ms
+                        (the final time is announced by #sr-announcer instead).
+                    -->
+                    <div class="timer" role="timer" aria-live="off">00:00:00</div>
+                </section>
+
+                <button id="reset">Start over</button>
+            </div><!-- .meta -->
+
+            <!-- NEW: live performance metrics (WPM + error counter) -->
+            <section class="stats" aria-label="Live performance metrics">
+                <div class="stat">
+                    <span class="stat-label">WPM</span>
+                    <span id="wpm" class="stat-value">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Errors</span>
+                    <span id="errors" class="stat-value">0</span>
+                </div>
+            </section><!-- .stats -->
+
+            <!-- NEW: Top 3 scores, saved in localStorage so they survive a refresh -->
+            <section class="scoreboard" aria-labelledby="scoreboard-heading">
+                <h2 id="scoreboard-heading">Top 3 Fastest Scores</h2>
+                <ol id="top-scores">
+                    <!-- JavaScript builds the <li> items here -->
+                </ol>
+                <button id="clear-scores" class="clear-scores">Clear scores</button>
+            </section><!-- .scoreboard -->
+        </section><!-- .test-area -->
+    </main>
+
+</body>
+
+</html>
