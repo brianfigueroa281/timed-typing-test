@@ -33,10 +33,3 @@ Open `index.html` in a browser. Nothing to install.
 | `index.html` | Page structure: paragraph, textarea, timer, stats, scoreboard  |
 | `style.css`  | Layout, fonts, and the border color states                      |
 | `script.js`  | All the logic: timer, matching, WPM, errors, storage, reset     |
-
-## Deploying to GitHub Pages
-
-1. Push these files to a public GitHub repo (`index.html` must be in the root).
-2. In the repo, go to **Settings → Pages**.
-3. Under **Source**, choose **Deploy from a branch**, then pick `main` and `/ (root)`, then click **Save**.
-4. After about a minute your site is live at `https://<username>.github.io/<repo-name>/`.
